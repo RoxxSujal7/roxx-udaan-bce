@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { User, Users } from "lucide-react";
 
 import { LeaderboardPodium } from "@/components/ui/leaderboard-podium";
 import {
@@ -14,26 +13,6 @@ import {
   type ChampionshipCompetition,
   type ChampionshipEntry,
 } from "@/src/live/championship-results-data";
-
-function KindBadge({ kind }: { kind: ChampionshipCompetition["kind"] }) {
-  const isTeam = kind === "team";
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-        isTeam
-          ? "border-sky-400/30 bg-sky-400/10 text-sky-200"
-          : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-      }`}
-    >
-      {isTeam ? (
-        <Users className="size-3" aria-hidden="true" />
-      ) : (
-        <User className="size-3" aria-hidden="true" />
-      )}
-      {isTeam ? "Team / Group" : "Individual"}
-    </span>
-  );
-}
 
 function formatEntryHandle(entry: ChampionshipEntry): string | undefined {
   const parts: string[] = [];
@@ -87,7 +66,6 @@ function CompetitionLeaderboardCard({
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#ff6b2b]">
               {comp.category}
             </span>
-            <KindBadge kind={comp.kind} />
           </div>
           <h2
             id={`comp-heading-${comp.id}`}
@@ -119,7 +97,7 @@ function CompetitionLeaderboardCard({
         variant="Comfortable"
         title={`${comp.title} — Final Rankings`}
         caption={`Official final rankings for ${comp.title}.`}
-        entityHeader={comp.kind === "team" ? "Team / Group" : "Participant"}
+        entityHeader={comp.kind === "team" ? "Team" : "Participant"}
         scoreHeader="Standing"
         className="mt-4 w-full"
       />

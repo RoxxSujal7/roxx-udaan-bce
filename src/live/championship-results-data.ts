@@ -52,20 +52,17 @@ export const CHAMPIONSHIP_COMPETITIONS: ChampionshipCompetition[] = [
       {
         rank: 1,
         rankLabel: "1st",
-        name: "Group 7",
-        members: "Akshat Anand & Bishakha Mukherjee",
+        name: "Akshat Anand & Bishakha Mukherjee",
       },
       {
         rank: 2,
         rankLabel: "2nd",
-        name: "Group 5",
-        members: "Khushi Kumari & Manya Anand",
+        name: "Khushi Kumari & Manya Anand",
       },
       {
         rank: 3,
         rankLabel: "3rd",
-        name: "Group 3",
-        members: "Harshul Kumar & Aditya Kumar",
+        name: "Harshul Kumar & Aditya Kumar",
       },
     ],
   },
