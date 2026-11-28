@@ -49,4 +49,9 @@
     <image:image><image:loc>https://roxx-udaan-bce.pages.dev/Assets/presidents/2025-avineesh-kumar.jpg</image:loc></image:image>
     <image:image><image:loc>https://roxx-udaan-bce.pages.dev/Assets/presidents/2025-anmol-ratan.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://roxx-udaan-bce.pages.dev/Templates/live</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://roxx-udaan-bce.pages.dev/Assets/og/og-home.jpg</image:loc></image:image>
+  </url>
 </urlset>

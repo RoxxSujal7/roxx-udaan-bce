@@ -17,9 +17,12 @@ It serves prospective participants, student coordinators, and campus visitors wi
 | Page | Path | Key Features |
 |---|---|---|
 | **Home** | `index.html` | Landing hero, About Us with BCE & DSSTE institutional logos, Principal's preview, 3D `CoverflowCarousel` (12 events), interactive `DoodleCrewFooter` |
+| **Championship Results** | `Templates/live.html` | Official UDAAN 2026 Championship Results (`ChampionshipResultsView`) with BCE/UDAAN header, metallic trophy emblem, Winners at a Glance, stepped podiums, and final rankings |
+| **Torchbearers** | `Templates/torchbearers.html` | Presidents & Vice Presidents showcase (`2025` & `2026`) with shared responsive mobile menu |
 | **Principal's Message** | `Templates/director.html` | Official message and portrait of Prof. Bimlesh Kumar |
 | **Registration** | `Templates/registration.html` | Six-step animated registration form (`OnboardingForm` adaptation) with `+91` / international phone validation, event selection, conditional team details, review, and consent |
-| **Gallery** | `Templates/gallery.html` | WebGL-backed `FlexCarousel` showcasing 35 UDAAN photographs |
+| **Gallery** | `Templates/gallery.html` | WebGL-backed `FlexCarousel` showcasing UDAAN photographs |
+| **Archive** | `Templates/archive.html` | Past editions and photo archive with paginated gallery (`Show More` / `Show Less`) |
 | **IGNITION Esports** | `Templates/ignition.html` | Esports showcase for `COD Mobile`, `Valorant`, and `Clash Royale` |
 | **Developers** | `Templates/developers.html` | `Elias` interactive author hero with developer portrait and social links |
 
@@ -68,6 +71,7 @@ The site keeps static HTML pages as the outer shell and mounts React bundles int
 - `#gallery-carousel-root` → `src/gallery-entry.jsx` → `Scripts/gallery-carousel.bundle.{js,css}`
 - `#elias-root` → `src/developers-entry.tsx` → `Scripts/developers-hero.bundle.{js,css}`
 - `#registration-form-root` → `src/registration-entry.tsx` → `Scripts/registration-form.bundle.{js,css}`
+- `#live-board-root` → `src/live-entry.tsx` → `Scripts/live-board.bundle.{js,css}` (currently renders `ChampionshipResultsView` via `RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`)
 
 Tailwind v4 CSS entrypoints import `tailwindcss/theme.css` and `tailwindcss/utilities.css` without Preflight so legacy `Styles/*.css` rules remain intact.
 
@@ -146,9 +150,13 @@ npm run build:events
 npm run build:footer
 npm run build:developers
 npm run build:registration
+npm run build:live
 
 # TypeScript type-check
 npx tsc --noEmit
+
+# Backend integrity tests
+npx tsx tests/backend-integrity.test.ts
 ```
 
 ---
@@ -187,20 +195,10 @@ Never commit `.dev.vars`, `.env` files, or secret keys to Git.
 
 ---
 
-## Current Status & Known Limitations
+## Current Status & Championship Results Mode
 
-- **Registration backend:** The frontend form, Cloudflare Pages Function, and Supabase SQL migration are implemented and verified locally with mocked API responses. Live database persistence requires creating/selecting a Supabase project, running `supabase/migrations/001_create_event_registrations.sql`, and configuring `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
-- **Production domain SEO:** Canonical links, `og:url`, absolute `og:image`, and `sitemap.xml` are pending confirmation of the final production domain.
-
----
-
-## Re-enabling LIVE
-
-The public LIVE scoreboards, homepage live strip, and live alerts are temporarily hidden (admin live controls and API routes remain active). To restore them:
-
-1. **`index.html`:** Uncomment `Scripts/live-strip.bundle.{css,js}`, `Scripts/live-alerts.bundle.{css,js}`, `<div id="live-strip-root"></div>`, and `<a href="Templates/live.html">LIVE</a>` in `.ham-links` (marked `<!-- LIVE HIDDEN (temporary): restore by uncommenting -->`).
-2. **`Templates/{archive,developers,director,gallery,ignition,registration}.html`:** Uncomment `../Scripts/live-alerts.bundle.{css,js}` and `<a href="./live.html">LIVE</a>` in `.ham-links` (marked `<!-- LIVE HIDDEN (temporary): restore by uncommenting -->`).
-3. **`Templates/live.html`:** Remove `<meta name="robots" content="noindex" />`, `<meta http-equiv="refresh" ... />`, and `window.location.replace("../index.html")` in `<head>`.
+- **Production site:** Live on Cloudflare Pages at [https://roxx-udaan-bce.pages.dev](https://roxx-udaan-bce.pages.dev) with `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards, and Schema.org JSON-LD configured across all public pages.
+- **Championship Results (`/Templates/live`):** `Templates/live.html` serves `ChampionshipResultsView` (`RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`). To switch back to the full interactive live scoreboard tabs, set `RESULTS_ONLY_MODE = false` in `src/live/live-board.tsx` and rebuild with `npm run build:live`.
 
 ---
 
