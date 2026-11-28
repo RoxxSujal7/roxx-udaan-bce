@@ -83,7 +83,8 @@ const closeMenu = () => {
 
   setTimeout(() => {
     if (hamGrid) hamGrid.style.display = "none";
-    if (body) body.style.overflowY = "scroll";
+    if (body) body.style.overflowY = "";
+    document.documentElement.style.overflowY = "";
   }, 500);
 
   if (right) {
@@ -130,6 +131,7 @@ if (hamburger) {
       startHamSlide();
       if (hamGrid) hamGrid.style.display = "grid";
       if (body) body.style.overflowY = "hidden";
+      document.documentElement.style.overflowY = "hidden";
 
       for (let i = 0; i < hamLink.length; i++) {
         hamLink[i].style.opacity = 0;
@@ -202,5 +204,20 @@ if (hamburger) {
 for (let i = 0; i < hamLink.length; i++) {
   hamLink[i].addEventListener("click", () => {
     closeMenu();
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && open) {
+    closeMenu();
+  }
+});
+
+if (hamburger) {
+  hamburger.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      hamburger.click();
+    }
   });
 }
