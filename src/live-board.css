@@ -11,6 +11,7 @@
 @source "../components/ui/leaderboard-podium.tsx";
 @source "../components/ui/leaderboard-table.tsx";
 @source "../components/ui/leaderboard-table-utils/data-table.tsx";
+@source "../components/ui/border-beam.tsx";
 
 @theme {
   --color-rank-1: #f59e0b;
