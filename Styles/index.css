@@ -260,8 +260,7 @@ main {
   margin-top: -14rem;
 }
 
-.text>img,
-.text>h1>img {
+.text>img {
   width: 84%;
   height: auto;
 }
