@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Crown, Trophy, User, Users } from "lucide-react";
+import { User, Users } from "lucide-react";
 
 import { LeaderboardPodium } from "@/components/ui/leaderboard-podium";
 import {
@@ -141,7 +141,6 @@ export function ChampionshipResultsView() {
       <header className="mb-8 rounded-2xl border border-white/12 bg-gradient-to-br from-[#1b1512] via-[#121215] to-[#0d0e11] p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#ff6b2b]/40 bg-[#ff6b2b]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#ff8e5e]">
-            <Trophy className="size-3.5" aria-hidden="true" />
             Official Final Results
           </div>
           <span className="text-xs font-medium text-zinc-300">
@@ -184,7 +183,11 @@ export function ChampionshipResultsView() {
                   <span className="text-xs font-semibold text-zinc-300">
                     {comp.code}. {comp.title}
                   </span>
-                  <Crown className="size-4 shrink-0 text-amber-300" aria-hidden="true" />
+                  {winner && (
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      {winner.rankLabel}
+                    </span>
+                  )}
                 </div>
                 {winner && (
                   <>
