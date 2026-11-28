@@ -38,6 +38,7 @@ export interface Player {
   handle?: string;
   avatar?: string | null;
   score: number;
+  scoreLabel?: string;
   streak?: number;
   moved?: number;
 }
@@ -55,6 +56,7 @@ export interface LeaderboardTableProps {
   caption?: string;
   entityHeader?: string;
   scoreHeader?: string;
+  showScore?: boolean;
   streakHeader?: string;
   movedHeader?: string;
   emptyMessage?: string;
@@ -69,6 +71,7 @@ export function LeaderboardTable({
   caption = "Leaderboard with rank medals and scores.",
   entityHeader = "Player",
   scoreHeader = "Score",
+  showScore = true,
   streakHeader = "Streak",
   movedHeader = "This week",
   emptyMessage = "No rankings available yet.",
@@ -97,12 +100,12 @@ export function LeaderboardTable({
         cell: (row) =>
           row.rank <= 3 ? (
             <span
-              className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-inset ${MEDAL[row.rank]}`}
+              className={`tabular-lining inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-inset ${MEDAL[row.rank]}`}
             >
               {row.rank}
             </span>
           ) : (
-            <span className="tabular-nums text-neutral-500 dark:text-neutral-400">
+            <span className="tabular-lining text-neutral-500 dark:text-neutral-400">
               {row.rank}
             </span>
           ),
@@ -125,11 +128,15 @@ export function LeaderboardTable({
               />
             ) : null}
             <span className="min-w-0">
-              <span className="block truncate font-medium text-neutral-900 dark:text-neutral-100">
+              <span
+                className={`block truncate text-neutral-900 dark:text-neutral-100 ${
+                  row.rank === 1 ? "font-display font-bold tracking-[0.02em]" : "font-semibold"
+                }`}
+              >
                 {row.name}
               </span>
               {row.handle ? (
-                <span className="block truncate text-xs font-normal text-neutral-500 dark:text-neutral-400">
+                <span className="tabular-lining block truncate text-sm font-normal text-neutral-500 dark:text-neutral-400">
                   {row.handle}
                 </span>
               ) : null}
@@ -137,19 +144,26 @@ export function LeaderboardTable({
           </span>
         ),
       },
-      {
+    ];
+
+    if (showScore) {
+      cols.push({
         id: "score",
         header: scoreHeader,
         sortable: true,
         numeric: true,
-        value: (row) => row.score,
+        value: (row) => (row.scoreLabel !== undefined ? row.rank : row.score),
         cell: (row) => (
-          <span className="font-medium text-neutral-900 dark:text-neutral-100">
-            {row.score.toLocaleString("en-US")}
+          <span
+            className={`tabular-lining text-neutral-900 dark:text-neutral-100 ${
+              row.rank === 1 ? "font-bold" : "font-semibold"
+            }`}
+          >
+            {row.scoreLabel ?? row.score.toLocaleString("en-US")}
           </span>
         ),
-      },
-    ];
+      });
+    }
 
     if (hasStreak) {
       cols.push({
@@ -196,7 +210,7 @@ export function LeaderboardTable({
     }
 
     return cols;
-  }, [entityHeader, scoreHeader, streakHeader, movedHeader, hasStreak, hasMoved]);
+  }, [entityHeader, scoreHeader, showScore, streakHeader, movedHeader, hasStreak, hasMoved]);
 
   return (
     <div className={className ?? "mx-auto w-full max-w-3xl px-4 py-10 sm:px-6"}>

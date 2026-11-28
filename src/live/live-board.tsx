@@ -34,6 +34,7 @@ import {
   BracketsSection,
   ChampionshipSection,
 } from "@/src/live/championship-view";
+import { ChampionshipResultsView } from "@/src/live/championship-results";
 import { QrCodeSvg } from "@/src/live/qr-code";
 import {
   buildFeed,
@@ -465,6 +466,13 @@ export function LiveBoard() {
         : connection === "offline"
           ? "Offline"
           : "Connecting…";
+
+  // Presentation-level championship results mode: hides live schedule/feed/brackets on the results page
+  // while keeping all LiveBoard, Scorecard, Supabase, and ntfy code intact.
+  const RESULTS_ONLY_MODE = true;
+  if (RESULTS_ONLY_MODE) {
+    return <ChampionshipResultsView />;
+  }
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-2 sm:px-6">
