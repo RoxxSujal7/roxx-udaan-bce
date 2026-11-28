@@ -128,7 +128,11 @@ export function LeaderboardTable({
               />
             ) : null}
             <span className="min-w-0">
-              <span className="block truncate font-medium text-neutral-900 dark:text-neutral-100">
+              <span
+                className={`block truncate text-neutral-900 dark:text-neutral-100 ${
+                  row.rank === 1 ? "font-bold" : "font-medium"
+                }`}
+              >
                 {row.name}
               </span>
               {row.handle ? (
@@ -150,7 +154,11 @@ export function LeaderboardTable({
         numeric: true,
         value: (row) => (row.scoreLabel !== undefined ? row.rank : row.score),
         cell: (row) => (
-          <span className="font-medium text-neutral-900 dark:text-neutral-100">
+          <span
+            className={`text-neutral-900 dark:text-neutral-100 ${
+              row.rank === 1 ? "font-bold" : "font-medium"
+            }`}
+          >
             {row.scoreLabel ?? row.score.toLocaleString("en-US")}
           </span>
         ),

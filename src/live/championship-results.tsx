@@ -15,35 +15,6 @@ import {
   type ChampionshipEntry,
 } from "@/src/live/championship-results-data";
 
-const RANK_STYLE: Record<
-  1 | 2 | 3,
-  {
-    card: string;
-    badge: string;
-    label: string;
-    accent: string;
-  }
-> = {
-  1: {
-    card: "border-amber-400/50 bg-gradient-to-br from-amber-500/15 via-[#181512] to-[#121214] shadow-[0_0_28px_-12px_rgba(245,158,11,0.45)]",
-    badge: "border-amber-400/40 bg-amber-400/15 text-amber-200",
-    label: "text-amber-300",
-    accent: "bg-amber-400 text-black",
-  },
-  2: {
-    card: "border-zinc-400/30 bg-[#15161a]",
-    badge: "border-zinc-300/30 bg-zinc-200/10 text-zinc-200",
-    label: "text-zinc-200",
-    accent: "bg-zinc-200 text-black",
-  },
-  3: {
-    card: "border-orange-500/30 bg-[#171311]",
-    badge: "border-orange-400/30 bg-orange-500/15 text-orange-200",
-    label: "text-orange-300",
-    accent: "bg-orange-400 text-black",
-  },
-};
-
 function KindBadge({ kind }: { kind: ChampionshipCompetition["kind"] }) {
   const isTeam = kind === "team";
   return (
@@ -74,16 +45,6 @@ function formatEntryHandle(entry: ChampionshipEntry): string | undefined {
   return parts.length > 0 ? parts.join(" · ") : undefined;
 }
 
-function EntrySubtitle({ entry }: { entry: ChampionshipEntry }) {
-  const text = formatEntryHandle(entry);
-  if (!text) return null;
-  return (
-    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-      {text}
-    </p>
-  );
-}
-
 function CompetitionLeaderboardCard({
   comp,
 }: {
@@ -111,7 +72,6 @@ function CompetitionLeaderboardCard({
       })),
     [comp],
   );
-  const winner = comp.entries.find((e) => e.rank === 1);
 
   return (
     <article
@@ -152,29 +112,6 @@ function CompetitionLeaderboardCard({
           className="text-white"
         />
       </div>
-
-      {/* Winner Spotlight (1st Place) */}
-      {winner && (
-        <div
-          className={`mt-5 rounded-xl border p-4 sm:p-5 ${RANK_STYLE[1].card}`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${RANK_STYLE[1].accent}`}
-            >
-              <Crown className="size-3.5" aria-hidden="true" />
-              {winner.rankLabel}
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-amber-300/90">
-              Champion
-            </span>
-          </div>
-          <h3 className="mt-3 text-lg font-bold text-white sm:text-xl">
-            {winner.name}
-          </h3>
-          <EntrySubtitle entry={winner} />
-        </div>
-      )}
 
       {/* Official Final Rankings Table */}
       <LeaderboardTable
