@@ -17,7 +17,7 @@ It serves prospective participants, student coordinators, and campus visitors wi
 | Page | Path | Key Features |
 |---|---|---|
 | **Home** | `index.html` | Landing hero, About Us with BCE & DSSTE institutional logos, Principal's preview, 3D `CoverflowCarousel` (12 events), interactive `DoodleCrewFooter` |
-| **Championship Results** | `Templates/live.html` | Official UDAAN 2026 Championship Results (`ChampionshipResultsView`) with BCE/UDAAN header, metallic trophy emblem, Winners at a Glance, stepped podiums, and final rankings |
+| **Championship Results** | `Templates/apex.html` | Official UDAAN 2026 Championship Results (`ChampionshipResultsView`) with BCE/UDAAN header, metallic trophy emblem, Winners at a Glance, stepped podiums, and final rankings |
 | **Torchbearers** | `Templates/torchbearers.html` | Presidents & Vice Presidents showcase (`2025` & `2026`) with shared responsive mobile menu |
 | **Principal's Message** | `Templates/director.html` | Official message and portrait of Prof. Bimlesh Kumar |
 | **Registration** | `Templates/registration.html` | Six-step animated registration form (`OnboardingForm` adaptation) with `+91` / international phone validation, event selection, conditional team details, review, and consent |
@@ -198,7 +198,7 @@ Never commit `.dev.vars`, `.env` files, or secret keys to Git.
 ## Current Status & Championship Results Mode
 
 - **Production site:** Live on Cloudflare Pages at [https://roxx-udaan-bce.pages.dev](https://roxx-udaan-bce.pages.dev) with `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards, and Schema.org JSON-LD configured across all public pages.
-- **Championship Results (`/Templates/live`):** `Templates/live.html` serves `ChampionshipResultsView` (`RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`). To switch back to the full interactive live scoreboard tabs, set `RESULTS_ONLY_MODE = false` in `src/live/live-board.tsx` and rebuild with `npm run build:live`.
+- **Championship Results (`/Templates/apex`):** `Templates/apex.html` serves `ChampionshipResultsView` (`RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`). To switch back to the full interactive live scoreboard tabs, set `RESULTS_ONLY_MODE = false` in `src/live/live-board.tsx` and rebuild with `npm run build:live`.
 
 ---
 
