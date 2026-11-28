@@ -128,31 +128,29 @@ export function ChampionshipResultsView() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 text-white sm:px-6 lg:px-8">
-      {/* Institution & UDAAN Header */}
-      <header className="mb-8 flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#111215] px-4 py-3.5 sm:px-6 sm:py-4">
-        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-          <img
-            src="/Assets/bce-logo.png"
-            alt="Bhagalpur College of Engineering logo"
-            width={52}
-            height={52}
-            className="h-11 w-11 shrink-0 rounded-full bg-white p-0.5 object-contain sm:h-13 sm:w-13"
-          />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-tight text-white sm:text-lg">
-              Bhagalpur College of Engineering
-            </p>
-            <p className="text-xs text-zinc-400">
-              UDAAN 2026 · Bhagalpur, Bihar
-            </p>
-          </div>
+      {/* Institution & UDAAN Top Bar (no box: logos at corners, college name centered) */}
+      <header className="mb-8 flex items-center justify-between gap-3 pt-1 sm:gap-4">
+        <img
+          src="/Assets/bce-logo.png"
+          alt="Bhagalpur College of Engineering logo"
+          width={52}
+          height={52}
+          className="h-11 w-11 shrink-0 rounded-full bg-white p-0.5 object-contain sm:h-14 sm:w-14"
+        />
+        <div className="min-w-0 flex-1 text-center">
+          <p className="text-sm font-bold tracking-tight text-white sm:text-xl">
+            Bhagalpur College of Engineering
+          </p>
+          <p className="text-xs text-zinc-400">
+            UDAAN 2026 · Bhagalpur, Bihar
+          </p>
         </div>
         <img
           src="/Assets/ham-logo.png"
           alt="UDAAN Sports Club logo"
           width={48}
           height={56}
-          className="h-12 w-auto shrink-0 rounded-lg bg-white/95 p-1 object-contain sm:h-14"
+          className="h-11 w-auto shrink-0 rounded-lg bg-white/95 p-1 object-contain sm:h-14"
         />
       </header>
 
@@ -175,7 +173,7 @@ export function ChampionshipResultsView() {
               <BeamBorder
                 key={comp.id}
                 size="md"
-                colorVariant="ocean"
+                colorVariant="sunset"
                 theme="dark"
                 active
                 strength={isActive ? 1 : 0.8}
@@ -187,18 +185,18 @@ export function ChampionshipResultsView() {
                 <button
                   type="button"
                   onClick={() => setSelectedId(isActive ? "all" : comp.id)}
-                  className={`group flex h-full w-full flex-col items-start rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${
+                  className={`group flex h-full w-full flex-col items-start rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300 ${
                     isActive
-                      ? "border-sky-400/80 bg-teal-500/20"
-                      : "border-sky-400/35 bg-teal-950/30 hover:border-sky-300/70 hover:bg-teal-900/35"
+                      ? "border-[#f4c2c2]/85 bg-gradient-to-r from-[#de5d83]/40 to-[#f4c2c2]/35"
+                      : "border-[#f4a6c1]/40 bg-gradient-to-r from-[#de5d83]/28 to-[#f4c2c2]/24 hover:border-[#f4c2c2]/70 hover:from-[#de5d83]/35 hover:to-[#f4c2c2]/30"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-zinc-200">
+                    <span className="text-xs font-semibold text-pink-100">
                       {comp.code}. {comp.title}
                     </span>
                     {winner && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-pink-200">
                         {winner.rankLabel}
                       </span>
                     )}
@@ -208,7 +206,7 @@ export function ChampionshipResultsView() {
                       <span className="mt-2 text-base font-bold text-white">
                         {winner.name}
                       </span>
-                      <span className="mt-0.5 text-xs text-teal-200/90">
+                      <span className="mt-0.5 text-xs text-pink-100/90">
                         {winner.members
                           ? winner.members
                           : SHOW_STUDENT_ROLL_NUMBERS && winner.rollNumber
