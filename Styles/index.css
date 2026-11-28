@@ -553,9 +553,10 @@ main {
   margin-right: 3.2rem;
 }
 
-.socials i {
-  margin-block: 0.5rem;
-  font-size: 1.6rem;
+.socials i,
+.socials svg {
+  margin-block: 0.35rem;
+  font-size: 1.75rem;
 }
 
 footer {
@@ -626,6 +627,11 @@ html {
 .socials>a {
   cursor: pointer;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 img.light,
