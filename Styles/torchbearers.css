@@ -16,6 +16,12 @@
   --tb-size-year: clamp(1.75rem, 2.5vw, 2.35rem);
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
 .tb-shell {
   width: 100%;
   min-height: 100vh;
@@ -174,6 +180,11 @@
 .tb-folder .ffl-foot p {
   font-family: var(--tb-font-body);
   font-weight: 500;
+}
+
+.tb-folder .ffl-head {
+  max-width: calc(100% - 64px);
+  letter-spacing: 0.08em;
 }
 
 .tb-folder .ffl-name {

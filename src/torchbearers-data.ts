@@ -12,7 +12,7 @@ export const FOLDERS: TorchbearerFolder[] = [
   {
     year: "2026",
     subtitle: "Presidents of UDAAN",
-    line: "Bhagalpur College of Engineering · 2026",
+    line: "BCE Bhagalpur · 2026",
     sheets: [
       {
         image: "/Assets/presidents/2026-akash-deep.jpg",
@@ -26,7 +26,7 @@ export const FOLDERS: TorchbearerFolder[] = [
   {
     year: "2025",
     subtitle: "Presidents of UDAAN",
-    line: "Bhagalpur College of Engineering · 2025",
+    line: "BCE Bhagalpur · 2025",
     sheets: [
       {
         image: "/Assets/presidents/2025-avineesh-kumar.jpg",
