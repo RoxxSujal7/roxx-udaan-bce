@@ -42,6 +42,7 @@ interface StoredFilters {
 }
 
 const FILTER_KEY = "udaan_archive_filters";
+const PAGE_SIZE = 20;
 
 function loadFilters(): StoredFilters {
   try {
@@ -293,6 +294,17 @@ export function ArchivePage() {
     });
   }, [photos, activeAlbum, activeEvent, activeDay]);
 
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
+
+  React.useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeAlbum, activeEvent, activeDay]);
+
+  const visiblePhotos = React.useMemo(
+    () => filteredPhotos.slice(0, visibleCount),
+    [filteredPhotos, visibleCount],
+  );
+
   const lightboxList = React.useMemo(() => {
     if (!lightboxId) return [];
     if (filteredPhotos.some((p) => p.id === lightboxId)) return filteredPhotos;
@@ -494,34 +506,65 @@ export function ArchivePage() {
             No photos match this filter yet.
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-4">
-            {filteredPhotos.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => openLightbox(p.id)}
-                className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141414] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]"
-              >
-                <img
-                  src={assetUrl(p.src480)}
-                  alt={p.alt}
-                  width={p.width}
-                  height={p.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2.5 pb-2 pt-6 text-[11px]">
-                  <span className="truncate font-medium text-white">
-                    {p.event}
+          <>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-4">
+              {visiblePhotos.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => openLightbox(p.id)}
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141414] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]"
+                >
+                  <img
+                    src={assetUrl(p.src480)}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2.5 pb-2 pt-6 text-[11px]">
+                    <span className="truncate font-medium text-white">
+                      {p.event}
+                    </span>
+                    <span className="shrink-0 text-[10px] text-zinc-300">
+                      {p.albumTitle}
+                    </span>
                   </span>
-                  <span className="shrink-0 text-[10px] text-zinc-300">
-                    {p.albumTitle}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
+                </button>
+              ))}
+            </div>
+
+            {filteredPhotos.length > PAGE_SIZE && (
+              <div className="mt-8 flex flex-col items-center gap-3">
+                <p className="text-xs text-zinc-400">
+                  Showing {visiblePhotos.length} of {filteredPhotos.length} photos
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  {visibleCount < filteredPhotos.length && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                      className="min-h-11 cursor-pointer rounded-full border border-[#ff6b2b]/60 bg-[#ff6b2b]/15 px-6 py-2.5 text-sm font-semibold text-[#ff8e5e] transition-colors hover:bg-[#ff6b2b] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]"
+                    >
+                      Show More Images (+
+                      {Math.min(PAGE_SIZE, filteredPhotos.length - visibleCount)})
+                    </button>
+                  )}
+                  {visibleCount > PAGE_SIZE && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(PAGE_SIZE)}
+                      className="min-h-11 cursor-pointer rounded-full border border-white/15 bg-[#141414] px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                    >
+                      Show Less
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </>
         )}
       </section>
 
