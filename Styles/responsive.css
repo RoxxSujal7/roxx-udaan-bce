@@ -410,10 +410,6 @@
     font-size: 1.2rem;
   }
 
-  .ham-cont {
-    transform: scale(0.58);
-  }
-
   #phoneRegist {
     display: block;
     z-index: 30;
