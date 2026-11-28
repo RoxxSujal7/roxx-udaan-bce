@@ -173,7 +173,7 @@ export function ChampionshipResultsView() {
               <BeamBorder
                 key={comp.id}
                 size="md"
-                colorVariant="sunset"
+                colorVariant="ocean"
                 theme="dark"
                 active
                 strength={isActive ? 1 : 0.8}
@@ -185,18 +185,18 @@ export function ChampionshipResultsView() {
                 <button
                   type="button"
                   onClick={() => setSelectedId(isActive ? "all" : comp.id)}
-                  className={`group flex h-full w-full flex-col items-start rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300 ${
+                  className={`group flex h-full w-full flex-col items-start rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${
                     isActive
-                      ? "border-[#f4c2c2]/85 bg-gradient-to-r from-[#de5d83]/40 to-[#f4c2c2]/35"
-                      : "border-[#f4a6c1]/40 bg-gradient-to-r from-[#de5d83]/28 to-[#f4c2c2]/24 hover:border-[#f4c2c2]/70 hover:from-[#de5d83]/35 hover:to-[#f4c2c2]/30"
+                      ? "border-sky-400/80 bg-teal-500/20"
+                      : "border-sky-400/35 bg-teal-950/30 hover:border-sky-300/70 hover:bg-teal-900/35"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-pink-100">
+                    <span className="text-xs font-semibold text-zinc-200">
                       {comp.code}. {comp.title}
                     </span>
                     {winner && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-pink-200">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
                         {winner.rankLabel}
                       </span>
                     )}
@@ -206,7 +206,7 @@ export function ChampionshipResultsView() {
                       <span className="mt-2 text-base font-bold text-white">
                         {winner.name}
                       </span>
-                      <span className="mt-0.5 text-xs text-pink-100/90">
+                      <span className="mt-0.5 text-xs text-teal-200/90">
                         {winner.members
                           ? winner.members
                           : SHOW_STUDENT_ROLL_NUMBERS && winner.rollNumber
