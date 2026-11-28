@@ -1,9 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { Award, Crown, Medal, Trophy, User, Users } from "lucide-react";
+import { Crown, Trophy, User, Users } from "lucide-react";
 
 import { LeaderboardPodium } from "@/components/ui/leaderboard-podium";
+import {
+  LeaderboardTable,
+  type Player,
+} from "@/components/ui/leaderboard-table";
 import {
   CHAMPIONSHIP_COMPETITIONS,
   SHOW_STUDENT_ROLL_NUMBERS,
@@ -60,23 +64,22 @@ function KindBadge({ kind }: { kind: ChampionshipCompetition["kind"] }) {
   );
 }
 
-function RankIcon({ rank }: { rank: 1 | 2 | 3 }) {
-  if (rank === 1) return <Crown className="size-4 text-amber-300" aria-hidden="true" />;
-  if (rank === 2) return <Medal className="size-4 text-zinc-200" aria-hidden="true" />;
-  return <Award className="size-4 text-orange-300" aria-hidden="true" />;
-}
-
-function EntrySubtitle({ entry }: { entry: ChampionshipEntry }) {
+function formatEntryHandle(entry: ChampionshipEntry): string | undefined {
   const parts: string[] = [];
   if (entry.members) parts.push(entry.members);
   if (entry.detail) parts.push(entry.detail);
   if (SHOW_STUDENT_ROLL_NUMBERS && entry.rollNumber) {
     parts.push(`Roll: ${entry.rollNumber}`);
   }
-  if (parts.length === 0) return null;
+  return parts.length > 0 ? parts.join(" · ") : undefined;
+}
+
+function EntrySubtitle({ entry }: { entry: ChampionshipEntry }) {
+  const text = formatEntryHandle(entry);
+  if (!text) return null;
   return (
     <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-      {parts.join(" · ")}
+      {text}
     </p>
   );
 }
@@ -96,8 +99,19 @@ function CompetitionLeaderboardCard({
       })),
     [comp],
   );
+  const tablePlayers = React.useMemo<Player[]>(
+    () =>
+      comp.entries.map((e) => ({
+        id: `${comp.id}-${e.rank}`,
+        rank: e.rank,
+        name: e.name,
+        handle: formatEntryHandle(e),
+        score: e.rank,
+        scoreLabel: e.rankLabel,
+      })),
+    [comp],
+  );
   const winner = comp.entries.find((e) => e.rank === 1);
-  const runners = comp.entries.filter((e) => e.rank !== 1);
 
   return (
     <article
@@ -162,33 +176,16 @@ function CompetitionLeaderboardCard({
         </div>
       )}
 
-      {/* Runner-up & 3rd Place */}
-      {runners.length > 0 && (
-        <ol className="mt-4 grid list-none gap-3 p-0 sm:grid-cols-2" aria-label={`${comp.title} full rankings`}>
-          {runners.map((entry) => {
-            const st = RANK_STYLE[entry.rank];
-            return (
-              <li
-                key={`${comp.id}-${entry.rank}-${entry.name}`}
-                className={`rounded-xl border p-4 ${st.card}`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${st.badge}`}
-                  >
-                    <RankIcon rank={entry.rank} />
-                    {entry.rankLabel}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-base font-semibold text-white">
-                  {entry.name}
-                </p>
-                <EntrySubtitle entry={entry} />
-              </li>
-            );
-          })}
-        </ol>
-      )}
+      {/* Official Final Rankings Table */}
+      <LeaderboardTable
+        players={tablePlayers}
+        variant="Comfortable"
+        title={`${comp.title} — Final Rankings`}
+        caption={`Official final rankings for ${comp.title}.`}
+        entityHeader={comp.kind === "team" ? "Team / Group" : "Participant"}
+        scoreHeader="Standing"
+        className="mt-4 w-full"
+      />
     </article>
   );
 }
