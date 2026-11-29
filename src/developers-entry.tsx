@@ -36,6 +36,7 @@ if (rootEl) {
           height: 1264,
         }}
         socialLinks={[
+          { label: 'Portfolio', href: 'https://portfolio-roxx.vercel.app/' },
           { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sujalroxx7/' },
           { label: 'GitHub', href: 'https://github.com/RoxxSujal7' },
           { label: 'Instagram', href: 'https://www.instagram.com/roxxsujal7/' },
