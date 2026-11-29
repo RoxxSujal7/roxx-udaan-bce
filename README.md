@@ -1,138 +1,96 @@
 # UDAAN 2026 — Bhagalpur College of Engineering
 
-Official website for **UDAAN 2026**, the annual sports and cultural fest of **Bhagalpur College of Engineering (BCE), Sabour, Bhagalpur, Bihar – 813210**, scheduled for **27–30 November 2026**.
+> Official website, registration portal, and championship results platform for **UDAAN 2026**, the annual sports & cultural fest of **Bhagalpur College of Engineering (BCE), Sabour, Bhagalpur, Bihar – 813210** (27–30 November 2026).
+
+**Live Site:** https://roxx-udaan-bce.pages.dev | **Repository:** https://github.com/RoxxSujal7/roxx-udaan-bce
 
 ---
 
 ## Overview
 
-This repository houses the multi-page static website for UDAAN 2026, combining the existing HTML/CSS/JS pages with isolated React 19 + Tailwind CSS v4 interactive components and a Cloudflare Pages Function backend for event registration.
+UDAAN 2026 combines a fast multi-page static HTML/CSS/JS core with isolated **React 19 + Tailwind CSS v4** interactive islands (`esbuild`), backed by **Cloudflare Pages Functions** and **Supabase PostgreSQL**.
 
-It serves prospective participants, student coordinators, and campus visitors with event discovery, a 35-photo gallery, institutional messaging, esports information, and a six-step registration workflow.
-
----
-
-## Pages & Features
-
-| Page | Path | Key Features |
-|---|---|---|
-| **Home** | `index.html` | Landing hero, About Us with BCE & DSSTE institutional logos, Principal's preview, 3D `CoverflowCarousel` (12 events), interactive `DoodleCrewFooter` |
-| **Championship Results** | `Templates/apex.html` | Official UDAAN 2026 Championship Results (`ChampionshipResultsView`) with BCE/UDAAN header, metallic trophy emblem, Winners at a Glance, stepped podiums, and final rankings |
-| **Torchbearers** | `Templates/torchbearers.html` | Presidents & Vice Presidents showcase (`2025` & `2026`) with shared responsive mobile menu |
-| **Principal's Message** | `Templates/director.html` | Official message and portrait of Prof. Bimlesh Kumar |
-| **Registration** | `Templates/registration.html` | Six-step animated registration form (`OnboardingForm` adaptation) with `+91` / international phone validation, event selection, conditional team details, review, and consent |
-| **Gallery** | `Templates/gallery.html` | WebGL-backed `FlexCarousel` showcasing UDAAN photographs |
-| **Archive** | `Templates/archive.html` | Past editions and photo archive with paginated gallery (`Show More` / `Show Less`) |
-| **IGNITION Esports** | `Templates/ignition.html` | Esports showcase for `COD Mobile`, `Valorant`, and `Clash Royale` |
-| **Developers** | `Templates/developers.html` | `Elias` interactive author hero with developer portrait and social links |
+It serves participants, coordinators, and campus visitors with:
+- Event discovery (`12` UDAAN sports & cultural events + `3` IGNITION esports titles)
+- A six-step online registration workflow (`POST /api/registrations`)
+- Official Championship Results (`/Templates/apex`) with podiums and sortable rankings
+- A 35-photo WebGL gallery, past-editions archive, torchbearers showcase, and password-protected admin dashboard
 
 ---
 
-## Events & Categories
+## Pages & Site Map
 
-**UDAAN 2026 — Sports & Cultural (12 events, `Scripts/events.js` / `src/events-entry.tsx`):**
-- Cricket
-- Football
-- Badminton
-- Table Tennis
-- Volleyball
-- Athletics
-- Board Games
-- Javelin
-- Kabaddi
-- Tug of War
-- Literary
-- Cultural
+### Public Pages
 
-**IGNITION 2026 — Esports (`Templates/ignition.html`):**
-- COD Mobile
-- Valorant
-- Clash Royale
+| Page | Clean URL | Source | Key Features |
+|---|---|---|---|
+| **Home** | `/` | `index.html` | Landing hero, About Us (BCE & DSSTE logos), Principal's preview, 3D `CoverflowCarousel` (12 events), Contact Us, `LIVE NOW` strip, interactive `DoodleCrewFooter` |
+| **Championship Results (Apex)** | `/Templates/apex` | `Templates/apex.html` | Official UDAAN 2026 Championship Results (`ChampionshipResultsView`): Winners at a Glance, competition filter tabs, stepped podiums, final rankings |
+| **Registration** | `/Templates/registration` | `Templates/registration.html` | Six-step animated registration form with `+91`/international phone validation, event selection, conditional team details, review, and consent |
+| **Gallery** | `/Templates/gallery` | `Templates/gallery.html` | WebGL-backed `FlexCarousel` showcasing UDAAN photographs |
+| **Archive** | `/Templates/archive` | `Templates/archive.html` | Past editions & photo archive loaded from `Assets/archive/manifest.json` |
+| **IGNITION Esports** | `/Templates/ignition` | `Templates/ignition.html` | Esports showcase for `COD Mobile`, `Valorant`, and `Clash Royale` |
+| **Principal's Message** | `/Templates/director` | `Templates/director.html` | Official message and portrait of Prof. Bimlesh Kumar |
+| **Torchbearers** | `/Templates/torchbearers` | `Templates/torchbearers.html` | Presidents & Vice Presidents showcase (`2025` & `2026`) |
+| **Developers** | `/Templates/developers` | `Templates/developers.html` | `Elias` interactive author hero with developer portrait, Portfolio, LinkedIn, GitHub, and Instagram links |
+
+### Non-Public Pages
+
+| Page | Path | Visibility | Purpose |
+|---|---|---|---|
+| **Admin Dashboard** | `/Templates/admin` | `noindex, nofollow`, `no-store` | Password-authenticated console for registrations, live match control, announcements, teams, podiums, and brackets |
+| **404 Error Page** | `404.html` | `noindex, nofollow` | Custom static not-found page |
 
 ---
 
 ## Technology Stack
 
-- **Static Core:** HTML5, CSS3, vanilla JavaScript
-- **UI Islands:** React `^19.0.0`, React DOM `^19.0.0`, TypeScript
-- **Styling & Primitives:** Tailwind CSS `^4.3.5` (`@tailwindcss/cli`), Radix UI (`checkbox`, `label`, `radio-group`, `select`, `slot`), `class-variance-authority`, `lucide-react`, `sonner`
-- **Motion & Graphics:** `motion` (`^14.14.0`), `ogl` (`^1.0.11`)
-- **Bundling:** `esbuild` (`^0.25.0`)
-- **Edge API & Database:** Cloudflare Pages Functions (`functions/api/registrations.ts`) + Supabase PostgreSQL (`supabase/migrations/001_create_event_registrations.sql`)
+- **Core:** HTML5, CSS3, vanilla JavaScript
+- **UI Islands:** React `^19.0.0`, React DOM `^19.0.0`, TypeScript `^7.0.2`
+- **Styling & Primitives:** Tailwind CSS `^4.3.5` (`@tailwindcss/cli`, no Preflight so legacy `Styles/*.css` stay intact), `tw-animate-css` `^1.4.0`, Radix UI primitives, `class-variance-authority` `^0.7.1`, `lucide-react` `^1.80.0`, `sonner` `^2.0.8`
+- **Motion, WebGL & Data Viz:** `motion` `^14.14.0`, `ogl` `^1.0.11`, `recharts` `^3.11.1`, `brackets-manager` `^1.11.1`, `brackets-viewer` `^1.9.1`, `qrcode-generator` `^2.0.4`
+- **Bundling & Media:** `esbuild` `^0.25.0`, `sharp` `^0.35.5`
+- **Backend & Database:** Cloudflare Pages Functions (`functions/api/*`), `@supabase/supabase-js` `^2.109.0` (Supabase PostgreSQL)
 
 ---
 
 ## Architecture
 
-The site keeps static HTML pages as the outer shell and mounts React bundles into dedicated root elements:
+Static HTML pages act as the outer shell and mount prebuilt React/Tailwind bundles into dedicated containers:
 
-- `#events-carousel-root` → `src/events-entry.tsx` → `Scripts/events-carousel.bundle.{js,css}`
-- `#udaan-footer-root` → `src/footer-entry.tsx` → `Scripts/footer.bundle.js`
-- `#gallery-carousel-root` → `src/gallery-entry.jsx` → `Scripts/gallery-carousel.bundle.{js,css}`
-- `#elias-root` → `src/developers-entry.tsx` → `Scripts/developers-hero.bundle.{js,css}`
-- `#registration-form-root` → `src/registration-entry.tsx` → `Scripts/registration-form.bundle.{js,css}`
-- `#live-board-root` → `src/live-entry.tsx` → `Scripts/live-board.bundle.{js,css}` (currently renders `ChampionshipResultsView` via `RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`)
+| Mount / Root | Entrypoint | Output Bundle (`Scripts/`) |
+|---|---|---|
+| `#events-carousel-root` | `src/events-entry.tsx` | `events-carousel.bundle.{js,css}` |
+| `#udaan-footer-root` | `src/footer-entry.tsx` | `footer.bundle.js` |
+| `#gallery-carousel-root` | `src/gallery-entry.jsx` | `gallery-carousel.bundle.{js,css}` |
+| `#elias-root` | `src/developers-entry.tsx` | `developers-hero.bundle.{js,css}` |
+| `#registration-form-root` | `src/registration-entry.tsx` | `registration-form.bundle.{js,css}` |
+| `#live-board-root` | `src/live-entry.tsx` | `live-board.bundle.{js,css}` |
+| `#live-strip-root` | `src/live-strip-entry.tsx` | `live-strip.bundle.{js,css}` |
+| `#live-alerts-root` | `src/live-alerts-entry.tsx` | `live-alerts.bundle.{js,css}` |
+| Archive root | `src/archive-entry.tsx` | `archive.bundle.{js,css}` |
+| Torchbearers root | `src/torchbearers-entry.tsx` | `torchbearers.bundle.js` |
+| Admin root | `src/admin-entry.tsx` | `admin.bundle.{js,css}` |
 
-Tailwind v4 CSS entrypoints import `tailwindcss/theme.css` and `tailwindcss/utilities.css` without Preflight so legacy `Styles/*.css` rules remain intact.
-
----
-
-## Project Structure
-
-```text
-.
-├── index.html
-├── _headers
-├── robots.txt
-├── package.json
-├── tsconfig.json
-├── .dev.vars.example
-├── .gitignore
-├── Templates/
-│   ├── developers.html
-│   ├── director.html
-│   ├── gallery.html
-│   ├── ignition.html
-│   └── registration.html
-├── components/ui/
-│   ├── coverflow-carousel.tsx
-│   ├── doodle-crew-footer.tsx
-│   ├── elias-author-hero.tsx
-│   ├── multistep-form.tsx
-│   └── button.tsx, card.tsx, checkbox.tsx, input.tsx, label.tsx, radio-group.tsx, select.tsx, textarea.tsx
-├── src/
-│   ├── components/FlexCarousel.{jsx,css}
-│   ├── developers-entry.tsx, developers.css
-│   ├── events-entry.tsx, events-coverflow.css
-│   ├── footer-entry.tsx
-│   ├── gallery-entry.jsx
-│   └── registration-entry.tsx, registration-form.css
-├── lib/utils.ts
-├── functions/api/registrations.ts
-├── supabase/migrations/001_create_event_registrations.sql
-├── Scripts/
-├── Styles/
-├── Assets/
-└── docs/
-    ├── PROJECT_AUDIT.md
-    └── CLAUDE_HANDOFF.md
-```
+> `Templates/apex.html` currently renders `ChampionshipResultsView` via `RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`. See the interactive system diagram in [docs/architecture.html](docs/architecture.html).
 
 ---
 
-## Local Development
+## Quick Start (Local Development)
+
+**Prerequisites:** Node.js 20+, npm
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Preview static pages locally
-python -m http.server 5500
+# 2. Serve the static site locally
+python -m http.server 4173
 ```
 
-Open `http://localhost:5500/index.html` (or `/Templates/registration.html`, etc.).
+Open `http://localhost:4173/index.html` (or `/Templates/apex.html`, `/Templates/registration.html`, etc.).
 
-To run the Cloudflare Pages Function (`POST /api/registrations`) locally, install `wrangler`, copy `.dev.vars.example` to `.dev.vars` with your Supabase project credentials, and run:
+To run Cloudflare Pages Functions (`/api/*`) locally, copy `.dev.vars.example` to `.dev.vars` with your local secrets and start Wrangler:
 
 ```bash
 npx wrangler pages dev .
@@ -142,7 +100,7 @@ npx wrangler pages dev .
 
 ## Build & Verification
 
-All bundle scripts defined in `package.json`:
+Build scripts defined in `package.json`:
 
 ```bash
 npm run build:gallery
@@ -150,66 +108,74 @@ npm run build:events
 npm run build:footer
 npm run build:developers
 npm run build:registration
+npm run build:admin
+npm run build:torchbearers
+npm run build:archive
 npm run build:live
-
-# TypeScript type-check
-npx tsc --noEmit
-
-# Backend integrity tests
-npx tsx tests/backend-integrity.test.ts
+npm run build:live-strip
+npm run build:live-alerts
+npm run build:api
 ```
 
+TypeScript verification:
+
+```bash
+npx tsc --noEmit
+```
+
+### Adding a New Apex Championship Result
+
+1. Append a new `ChampionshipCompetition` entry to `CHAMPIONSHIP_COMPETITIONS` in `src/live/championship-results-data.ts`.
+2. Rebuild the Apex bundle: `npm run build:live:js`.
+3. Verify types: `npx tsc --noEmit`.
+4. Commit both `src/live/championship-results-data.ts` and `Scripts/live-board.bundle.js` (prebuilt bundles are served directly by Cloudflare Pages).
+
 ---
 
-## Registration Backend & Database
+## Backend, API & Database
 
-`POST /api/registrations` is implemented in `functions/api/registrations.ts`:
+### API Endpoints (`functions/api/`)
 
-- Validates `application/json` content type and enforces a `16 KB` payload limit.
-- Checks a hidden honeypot field (`website`) and requires explicit accuracy/data-use consent.
-- Validates and normalizes `+91` Indian mobile numbers and international numbers.
-- Validates selected events against an authoritative allowlist (12 UDAAN events + 3 IGNITION esports titles) and enforces `teamName` for team entries.
-- Inserts into `public.event_registrations` (defined in `supabase/migrations/001_create_event_registrations.sql`) with a unique `submission_id` UUID for idempotency.
-- Row Level Security (RLS) is enabled with **no** public `SELECT`, `INSERT`, `UPDATE`, or `DELETE` policies; only the server-side function writes rows.
+- `POST /api/registrations` — Public event registration (`application/json`, `16 KB` payload cap, honeypot `website`, `+91`/international phone normalization, event/department/year allowlists, UUID `submission_id` idempotency).
+- `POST /api/admin/login` & `POST /api/admin/logout` — Constant-time SHA-256 `ADMIN_PASSWORD` check with DB-backed rate limiting (`admin_login_attempts`), issuing an 8-hour HMAC-SHA256 signed `HttpOnly` cookie (`udaan_admin_session`).
+- `GET /api/admin/registrations` — Admin registration table & CSV export.
+- `POST | PATCH /api/admin/matches` — Match creation, bulk creation, score updates, and finish actions.
+- `POST | PATCH /api/admin/announcements` — Live announcement management.
+- `POST | PATCH /api/admin/teams` — Team management.
+- `POST /api/admin/podiums` & `PUT /api/admin/brackets` — Championship podiums and tournament brackets.
 
----
+### Supabase Migrations (`supabase/migrations/`)
 
-## Environment Variables
+- `001_create_event_registrations.sql` — `event_registrations` (RLS enabled, zero public policies; server-only writes).
+- `002_live_updates.sql` — `matches`, `announcements` (RLS enabled, public `SELECT` only).
+- `004_scorecard.sql` — `teams` (RLS enabled, public `SELECT` only).
+- `005_championship.sql` — `event_types`, `points_rules`, `podiums`, `brackets` (RLS enabled, public `SELECT` only).
+- `006_security_hardening.sql` — Security hardening policies.
+- `007_admin_login_rate_limit.sql` — `admin_login_attempts` (RLS enabled, zero public policies).
 
-Configure these server-side variables in `.dev.vars` for local Wrangler development and as encrypted **Secrets** in Cloudflare Pages for deployment:
+### Environment Variables
+
+Configure in `.dev.vars` locally and as encrypted Secrets in Cloudflare Pages (never commit `.dev.vars` or `.env*`):
 
 | Variable | Purpose |
 |---|---|
 | `SUPABASE_URL` | Supabase project REST API base URL |
-| `SUPABASE_SECRET_KEY` | Server-side Supabase secret key (`sb_secret_...`) used exclusively inside `functions/api/registrations.ts` |
-
-Never commit `.dev.vars`, `.env` files, or secret keys to Git.
-
----
-
-## Cloudflare Pages Deployment
-
-- **Build output / root directory:** `.` (static HTML pages and prebuilt `Scripts/*.bundle.*` assets are served directly from the repository root).
-- **Functions directory:** `functions/` (automatically exposes `functions/api/registrations.ts` at `/api/registrations`).
-- **Headers & Crawlers:** `_headers` configures security headers, static asset caching, and `noindex` on source directories (`/src/*`, `/components/*`, `/lib/*`, `/node_modules/*`); `robots.txt` configures crawler access.
+| `SUPABASE_SECRET_KEY` | Server-side Supabase secret key used in `functions/api/*` |
+| `ADMIN_PASSWORD` | Password verified at `POST /api/admin/login` |
+| `ADMIN_SESSION_SECRET` | HMAC-SHA256 signing secret for `udaan_admin_session` cookies |
+| `NTFY_ENABLED`, `NTFY_SERVER`, `NTFY_TOKEN`, `NTFY_TOPIC` | Optional ntfy push notifications (`lib/server/ntfy.ts`) |
 
 ---
 
-## Current Status & Championship Results Mode
+## Cloudflare Pages Deployment & SEO
 
-- **Production site:** Live on Cloudflare Pages at [https://roxx-udaan-bce.pages.dev](https://roxx-udaan-bce.pages.dev) with `sitemap.xml`, `robots.txt`, Open Graph/Twitter cards, and Schema.org JSON-LD configured across all public pages.
-- **Championship Results (`/Templates/apex`):** `Templates/apex.html` serves `ChampionshipResultsView` (`RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`). To switch back to the full interactive live scoreboard tabs, set `RESULTS_ONLY_MODE = false` in `src/live/live-board.tsx` and rebuild with `npm run build:live`.
-
----
-
-## Credits & Attribution
-
-- **Developers page footer:** `Original design by Roxx` (on `Templates/developers.html`).
-- **UDAAN 2026 integration & maintenance:** `RoxxSujal7`.
+- **Root directory:** `.` (prebuilt `Scripts/*.bundle.*` files must be committed).
+- **Routing & Headers:** `_redirects` handles `.html` → clean URL 301s; `_headers` configures `nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, static asset caching, and `noindex` on `/Templates/admin*` and source directories.
+- **Search & Crawlers:** `sitemap.xml`, `robots.txt`, Schema.org JSON-LD, Open Graph/Twitter cards, and Google Search Console verification are configured for `https://roxx-udaan-bce.pages.dev`.
 
 ---
 
-## Maintainer
+## Maintainer & Credits
 
-- **GitHub:** [RoxxSujal7](https://github.com/RoxxSujal7)
-- **Repository:** [https://github.com/RoxxSujal7/roxx-udaan-bce](https://github.com/RoxxSujal7/roxx-udaan-bce)
+- **Maintainer:** Sujal Kumar ([GitHub](https://github.com/RoxxSujal7) · [Portfolio](https://portfolio-roxx.vercel.app/))
+- **Developers page attribution:** `Original design by Roxx` (`Templates/developers.html`)
