@@ -559,7 +559,7 @@ main {
   font-size: 1.75rem;
 }
 
-footer {
+footer:not(.dcf) {
   display: flex;
   justify-content: space-between;
   align-items: center;

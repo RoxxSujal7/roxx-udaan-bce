@@ -42,7 +42,7 @@
     margin-bottom: 1rem;
   }
 
-  footer {
+  footer:not(.dcf) {
     transform: translateY(3rem);
   }
 
@@ -86,7 +86,7 @@
     margin-inline: 0.4rem;
   }
 
-  footer .fa {
+  footer:not(.dcf) .fa {
     font-size: 1.25rem;
   }
 
@@ -94,7 +94,7 @@
     transform: translateY(1rem);
   }
 
-  footer {
+  footer:not(.dcf) {
     padding: 0 1rem;
   }
 
@@ -333,7 +333,7 @@
     margin: 150px 0;
   }
 
-  footer {
+  footer:not(.dcf) {
     margin-top: -3rem;
   }
 
