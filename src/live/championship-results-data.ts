@@ -18,7 +18,7 @@ export type ChampionshipCompetition = {
   id: string;
   code: string;
   title: string;
-  category: "Literary" | "Cultural" | "Board Games";
+  category: "Literary" | "Cultural" | "Board Games" | "Sports";
   kind: CompetitionKind;
   entries: ChampionshipEntry[];
 };
@@ -123,6 +123,50 @@ export const CHAMPIONSHIP_COMPETITIONS: ChampionshipCompetition[] = [
       { rank: 1, rankLabel: "1st", name: "Satyam Kumar Singh", rollNumber: "26646" },
       { rank: 2, rankLabel: "2nd", name: "Yashshavi", rollNumber: "25101108113" },
       { rank: 3, rankLabel: "3rd", name: "Ashutosh Jha", rollNumber: "25261" },
+    ],
+  },
+  {
+    id: "girls-kabaddi-2y-vs-1y",
+    code: "G",
+    title: "Girls' Kabaddi — 2nd Year vs 1st Year",
+    category: "Sports",
+    kind: "team",
+    entries: [
+      { rank: 1, rankLabel: "Winner", name: "2nd Year (Girls)" },
+      { rank: 2, rankLabel: "Runner-up", name: "1st Year (Girls)" },
+    ],
+  },
+  {
+    id: "boys-kabaddi-4y-vs-1y",
+    code: "H",
+    title: "Boys' Kabaddi — 4th Year vs 1st Year",
+    category: "Sports",
+    kind: "team",
+    entries: [
+      { rank: 1, rankLabel: "Winner", name: "4th Year (Boys)" },
+      { rank: 2, rankLabel: "Runner-up", name: "1st Year (Boys)" },
+    ],
+  },
+  {
+    id: "boys-kabaddi-2y-vs-3y",
+    code: "I",
+    title: "Boys' Kabaddi — 2nd Year vs 3rd Year",
+    category: "Sports",
+    kind: "team",
+    entries: [
+      { rank: 1, rankLabel: "Winner", name: "2nd Year (Boys)" },
+      { rank: 2, rankLabel: "Runner-up", name: "3rd Year (Boys)" },
+    ],
+  },
+  {
+    id: "cricket-4y-vs-1y",
+    code: "J",
+    title: "Cricket — 4th Year vs 1st Year",
+    category: "Sports",
+    kind: "team",
+    entries: [
+      { rank: 1, rankLabel: "Winner", name: "4th Year" },
+      { rank: 2, rankLabel: "Runner-up", name: "1st Year" },
     ],
   },
 ];

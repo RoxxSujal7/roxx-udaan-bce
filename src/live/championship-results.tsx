@@ -72,9 +72,6 @@ function CompetitionLeaderboardCard({
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="tabular-lining rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-xs font-semibold text-zinc-300">
-              {comp.code}
-            </span>
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ff6b2b]">
               {comp.category}
             </span>
@@ -283,7 +280,7 @@ export function ChampionshipResultsView() {
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <span className="text-xs font-semibold tracking-wide text-zinc-200">
-                      {comp.code}. {comp.title}
+                      {comp.title}
                     </span>
                     {winner && (
                       <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
@@ -347,7 +344,7 @@ export function ChampionshipResultsView() {
                     : "border-white/15 bg-[#141417] text-zinc-200 hover:border-white/35"
                 }`}
               >
-                {comp.code}. {comp.title}
+                {comp.title}
               </button>
             );
           })}
