@@ -74,7 +74,7 @@ Static HTML pages act as the outer shell and mount prebuilt React/Tailwind bundl
 | Torchbearers root | `src/torchbearers-entry.tsx` | `torchbearers.bundle.js` |
 | Admin root | `src/admin-entry.tsx` | `admin.bundle.{js,css}` |
 
-> `Templates/apex.html` currently renders `ChampionshipResultsView` via `RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`. See the interactive system diagram in [docs/architecture.html](docs/architecture.html).
+> `Templates/apex.html` currently renders `ChampionshipResultsView` via `RESULTS_ONLY_MODE = true` in `src/live/live-board.tsx`. Explore the interactive system diagram: [Live Interactive View](https://roxx-udaan-bce.pages.dev/docs/architecture.html) · [docs/architecture.html](docs/architecture.html).
 
 ![UDAAN 2026 System Architecture](docs/architecture-preview.png)
 
