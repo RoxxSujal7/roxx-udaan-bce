@@ -98,7 +98,7 @@
     padding: 0 1rem;
   }
 
-  nav * {
+  nav:not(.dcf-cols) * {
     margin-inline: 0.5rem !important;
     margin-block: 0.2rem !important;
   }
