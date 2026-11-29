@@ -4,6 +4,8 @@
 
 **Live Site:** https://roxx-udaan-bce.pages.dev | **Repository:** https://github.com/RoxxSujal7/roxx-udaan-bce
 
+![UDAAN 2026 Homepage](docs/homepage-preview.png)
+
 ---
 
 ## Overview
