@@ -5,16 +5,7 @@ import { createRoot } from "react-dom/client";
 import { Toaster, toast } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { App1 } from "@/components/ui/app-1";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { MercuryLogin } from "@/components/ui/neural-access-login";
 import type { Registration } from "@/components/ui/app-1-utils/app-1-data";
 
 const API_URL = "/api/admin/registrations";
@@ -126,42 +117,13 @@ function LoginScreen({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex items-center justify-center">
-            <img
-              src="../Assets/Logo.png"
-              alt="UDAAN 2026"
-              className="h-14 w-14 object-contain"
-            />
-          </div>
-          <CardTitle className="text-xl">UDAAN 2026</CardTitle>
-          <CardDescription>Admin dashboard — organizers only</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <Input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoFocus
-              autoComplete="current-password"
-              disabled={loading}
-            />
-            {error && (
-              <p className="text-xs text-destructive" role="alert">
-                {error}
-              </p>
-            )}
-            <Button type="submit" disabled={loading || !password.trim()}>
-              {loading ? "Signing in…" : "Sign in"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+    <MercuryLogin
+      password={password}
+      onPasswordChange={setPassword}
+      onSubmit={handleSubmit}
+      loading={loading}
+      error={error}
+    />
   );
 }
 
