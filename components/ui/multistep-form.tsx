@@ -48,18 +48,7 @@ export {
   UDAAN_SPORTS_AND_CULTURAL_EVENTS,
 };
 
-const TEAM_APPLICABLE_EVENTS = new Set<string>([
-  "Cricket",
-  "Football",
-  "Volleyball",
-  "Kabaddi",
-  "Tug of War",
-  "Badminton",
-  "Table Tennis",
-  "BGMI",
-  "Free Fire",
-  "Valorant",
-]);
+const TEAM_APPLICABLE_EVENTS = new Set<string>(IGNITION_ESPORTS_EVENTS);
 
 const TEAM_REQUIRED_EVENTS = new Set<string>(IGNITION_ESPORTS_EVENTS);
 
@@ -176,7 +165,7 @@ function getInitialQuerySelection(): {
     const param = new URLSearchParams(window.location.search).get("event");
     if (
       param &&
-      (ALL_ALLOWED_EVENTS as readonly string[]).includes(param)
+      (IGNITION_ESPORTS_EVENTS as readonly string[]).includes(param)
     ) {
       return {
         events: [param],
@@ -345,7 +334,7 @@ const OnboardingForm = () => {
       case 2:
         if (formData.events.length < 1) {
           errors.events =
-            "Please select at least one UDAAN 2026 or IGNITION 2026 event.";
+            "Please select at least one IGNITION 2026 esports title.";
         }
         return errors;
       case 3: {
@@ -941,55 +930,13 @@ const OnboardingForm = () => {
                     <CardHeader>
                       <CardTitle>Event Selection</CardTitle>
                       <CardDescription>
-                        Select one or more UDAAN 2026 sports/cultural events or
-                        IGNITION 2026 esports titles included in this
-                        registration flow
+                        Select one or more IGNITION 2026 esports titles included
+                        in this registration flow
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-5">
                       <motion.div variants={fadeInUp} className="space-y-2">
-                        <Label>UDAAN 2026 — Sports &amp; Cultural Events</Label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {UDAAN_SPORTS_AND_CULTURAL_EVENTS.map(
-                            (eventName, index) => (
-                              <motion.div
-                                key={eventName}
-                                className="flex items-center space-x-2 rounded-md border p-3 cursor-pointer hover:bg-accent transition-colors"
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                transition={{ duration: 0.2 }}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{
-                                  opacity: 1,
-                                  y: 0,
-                                  transition: {
-                                    delay: 0.03 * index,
-                                    duration: 0.25,
-                                  },
-                                }}
-                                onClick={() => toggleEvent(eventName)}
-                              >
-                                <Checkbox
-                                  id={`event-${eventName}`}
-                                  checked={formData.events.includes(eventName)}
-                                  onCheckedChange={() => toggleEvent(eventName)}
-                                  onClick={(e) => e.stopPropagation()}
-                                />
-                                <Label
-                                  htmlFor={`event-${eventName}`}
-                                  className="cursor-pointer w-full"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  {eventName}
-                                </Label>
-                              </motion.div>
-                            ),
-                          )}
-                        </div>
-                      </motion.div>
-
-                      <motion.div variants={fadeInUp} className="space-y-2">
-                        <Label>IGNITION 2026 — Esports (Separate Track)</Label>
+                        <Label>IGNITION 2026 — Esports</Label>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           {IGNITION_ESPORTS_EVENTS.map((eventName, index) => (
                             <motion.div

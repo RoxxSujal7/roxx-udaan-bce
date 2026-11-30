@@ -18,31 +18,12 @@ interface PagesContext {
 }
 
 const ALLOWED_EVENTS = new Set<string>([
-  "Cricket",
-  "Football",
-  "Badminton",
-  "Table Tennis",
-  "Volleyball",
-  "Athletics",
-  "Board Games",
-  "Javelin",
-  "Kabaddi",
-  "Tug of War",
-  "Literary",
-  "Cultural",
   "BGMI",
   "Free Fire",
   "Valorant",
 ]);
 
 const TEAM_APPLICABLE_EVENTS = new Set<string>([
-  "Cricket",
-  "Football",
-  "Volleyball",
-  "Kabaddi",
-  "Tug of War",
-  "Badminton",
-  "Table Tennis",
   "BGMI",
   "Free Fire",
   "Valorant",
