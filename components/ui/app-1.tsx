@@ -581,7 +581,7 @@ export function App1({
                     {pageRows.length === 0 && (
                       <tr>
                         <td
-                          colSpan={8}
+                          colSpan={9}
                           className="px-4 py-8 text-center text-muted-foreground"
                         >
                           No results.
@@ -620,6 +620,27 @@ export function App1({
                             >
                               {row.phone}
                             </a>
+                          </td>
+                          <td className="px-4 py-2">
+                            <div className="flex flex-wrap gap-1 min-w-[120px]">
+                              {(Array.isArray(row.events) ? row.events : []).map(
+                                (ev) => (
+                                  <Badge
+                                    key={ev}
+                                    variant={
+                                      getEventGroup(ev) === "Legacy"
+                                        ? "outline"
+                                        : getEventGroup(ev) === "IGNITION"
+                                          ? "secondary"
+                                          : "default"
+                                    }
+                                    className="text-[10px] px-1.5 py-0"
+                                  >
+                                    {ev}
+                                  </Badge>
+                                ),
+                              )}
+                            </div>
                           </td>
                           <td className="px-4 py-2 whitespace-nowrap">
                             <Badge
