@@ -192,18 +192,18 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
   const college = FIXED_COLLEGE;
 
-  const rollNumber =
+  const rawRollNumber =
     typeof body.rollNumber === "string" ? body.rollNumber.trim() : "";
-  if (!ROLL_NUMBER_REGEX.test(rollNumber)) {
+  if (rawRollNumber && !ROLL_NUMBER_REGEX.test(rawRollNumber)) {
     return jsonResponse(
       {
         ok: false,
-        error:
-          "Roll / Registration number is required (3–40 digits only).",
+        error: "Roll / Registration number must be 3–40 digits.",
       },
       400,
     );
   }
+  const rollNumber: string | null = rawRollNumber || null;
 
   const department =
     typeof body.department === "string" ? body.department.trim() : "";
@@ -293,7 +293,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       );
     }
 
-    const seenRolls = new Set<string>([rollNumber.toLowerCase()]);
+    const seenRolls = new Set<string>();
     const formattedMembers: string[] = [];
 
     for (let i = 0; i < body.teamMemberDetails.length; i++) {
@@ -316,35 +316,28 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         );
       }
       const mRoll = typeof m.rollNumber === "string" ? m.rollNumber.trim() : "";
-      if (!ROLL_NUMBER_REGEX.test(mRoll)) {
-        return jsonResponse(
-          {
-            ok: false,
-            error: `Teammate ${i + 1}: registration number must be 3–40 digits only.`,
-          },
-          400,
-        );
+      if (mRoll) {
+        if (!ROLL_NUMBER_REGEX.test(mRoll)) {
+          return jsonResponse(
+            {
+              ok: false,
+              error: `Teammate ${i + 1}: Roll / Registration number must be 3–40 digits.`,
+            },
+            400,
+          );
+        }
+        const mRollKey = mRoll.toLowerCase();
+        if (seenRolls.has(mRollKey)) {
+          return jsonResponse(
+            {
+              ok: false,
+              error: `Teammate ${i + 1}: duplicate registration number (${mRoll}).`,
+            },
+            400,
+          );
+        }
+        seenRolls.add(mRollKey);
       }
-      const mRollKey = mRoll.toLowerCase();
-      if (mRollKey === rollNumber.toLowerCase()) {
-        return jsonResponse(
-          {
-            ok: false,
-            error: `Teammate ${i + 1}: registration number cannot match your own roll number.`,
-          },
-          400,
-        );
-      }
-      if (seenRolls.has(mRollKey)) {
-        return jsonResponse(
-          {
-            ok: false,
-            error: `Teammate ${i + 1}: duplicate registration number (${mRoll}).`,
-          },
-          400,
-        );
-      }
-      seenRolls.add(mRollKey);
 
       const mDept = typeof m.department === "string" ? m.department.trim() : "";
       if (!ALLOWED_DEPARTMENTS.has(mDept)) {
@@ -361,7 +354,11 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         );
       }
 
-      formattedMembers.push(`${mName} — ${mRoll} — ${mDept} — ${mYear}`);
+      formattedMembers.push(
+        mRoll
+          ? `${mName} — ${mRoll} — ${mDept} — ${mYear}`
+          : `${mName} — ${mDept} — ${mYear}`,
+      );
     }
 
     teamMembers = formattedMembers.join("\n");

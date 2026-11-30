@@ -330,9 +330,9 @@ const OnboardingForm = () => {
       }
       case 1: {
         const roll = formData.rollNumber.trim();
-        if (!ROLL_NUMBER_REGEX.test(roll)) {
+        if (roll && !ROLL_NUMBER_REGEX.test(roll)) {
           errors.rollNumber =
-            "Roll / Registration number is required (3–40 digits only).";
+            "Roll / Registration number must be 3–40 digits.";
         }
         if (!formData.department) {
           errors.department = "Please select your department / branch.";
@@ -362,7 +362,6 @@ const OnboardingForm = () => {
             `Team entries require between 1 and ${MAX_TEAM_MEMBERS} teammates.`;
           return errors;
         }
-        const participantRoll = formData.rollNumber.trim();
         const seenRolls = new Set<string>();
         for (let i = 0; i < formData.teamMemberDetails.length; i++) {
           const m = formData.teamMemberDetails[i];
@@ -371,17 +370,16 @@ const OnboardingForm = () => {
               `Teammate ${i + 1}: please enter their full name (at least 2 characters).`;
           }
           const mRoll = m.rollNumber.trim();
-          if (!ROLL_NUMBER_REGEX.test(mRoll)) {
-            errors[`member-roll-${i}`] =
-              `Teammate ${i + 1}: registration number must be 3–40 digits only.`;
-          } else if (participantRoll && mRoll === participantRoll) {
-            errors[`member-roll-${i}`] =
-              `Teammate ${i + 1}: registration number cannot match your own roll number.`;
-          } else if (seenRolls.has(mRoll)) {
-            errors[`member-roll-${i}`] =
-              `Teammate ${i + 1}: duplicate registration number (${mRoll}).`;
-          } else {
-            seenRolls.add(mRoll);
+          if (mRoll) {
+            if (!ROLL_NUMBER_REGEX.test(mRoll)) {
+              errors[`member-roll-${i}`] =
+                `Teammate ${i + 1}: Roll / Registration number must be 3–40 digits.`;
+            } else if (seenRolls.has(mRoll)) {
+              errors[`member-roll-${i}`] =
+                `Teammate ${i + 1}: duplicate registration number (${mRoll}).`;
+            } else {
+              seenRolls.add(mRoll);
+            }
           }
           if (!m.department) {
             errors[`member-dept-${i}`] = `Teammate ${i + 1}: please select a branch.`;
@@ -827,7 +825,7 @@ const OnboardingForm = () => {
                     <CardContent className="space-y-4">
                       <motion.div variants={fadeInUp} className="space-y-2">
                         <Label htmlFor="rollNumber">
-                          Roll / Registration Number *
+                          Roll / Registration Number (optional)
                         </Label>
                         <Input
                           id="rollNumber"
@@ -836,7 +834,6 @@ const OnboardingForm = () => {
                           pattern="[0-9]*"
                           placeholder="e.g. 23101105001"
                           maxLength={40}
-                          required
                           aria-invalid={Boolean(fieldErrors.rollNumber)}
                           aria-describedby={
                             fieldErrors.rollNumber
@@ -1212,7 +1209,7 @@ const OnboardingForm = () => {
                                         </div>
                                         <div className="space-y-1.5">
                                           <Label htmlFor={`member-roll-${idx}`}>
-                                            Registration Number *
+                                            Roll / Registration Number (optional)
                                           </Label>
                                           <Input
                                             id={`member-roll-${idx}`}
@@ -1221,7 +1218,6 @@ const OnboardingForm = () => {
                                             pattern="[0-9]*"
                                             placeholder="e.g. 23101105002"
                                             maxLength={40}
-                                            required
                                             aria-invalid={Boolean(fieldErrors[`member-roll-${idx}`])}
                                             aria-describedby={
                                               fieldErrors[`member-roll-${idx}`]
@@ -1432,7 +1428,7 @@ const OnboardingForm = () => {
                             Roll No.
                           </span>
                           <span className="font-medium text-right">
-                            {formData.rollNumber.trim()}
+                            {formData.rollNumber.trim() || "—"}
                           </span>
                         </div>
                         <div className="flex justify-between gap-4">
@@ -1475,7 +1471,9 @@ const OnboardingForm = () => {
                                 >
                                   <span className="font-medium">{m.name.trim()}</span>
                                   <span className="text-muted-foreground">
-                                    {m.rollNumber.trim()} · {m.department} · {m.academicYear}
+                                    {[m.rollNumber.trim(), m.department, m.academicYear]
+                                      .filter(Boolean)
+                                      .join(" · ")}
                                   </span>
                                 </li>
                               ))}
