@@ -49,7 +49,11 @@ import {
   buildDailyChart,
   buildEventStats,
   buildRecentActivity,
+  buildRegistrationsCsv,
   buildStats,
+  formatEntryType,
+  formatTeamMembers,
+  REGISTRATION_COLUMN_HEADERS,
   type Registration,
 } from "@/components/ui/app-1-utils/app-1-data";
 import { getEventGroup } from "@/lib/events";
@@ -87,14 +91,6 @@ function formatISTTime(iso: string): string {
     minute: "2-digit",
     hour12: true,
   });
-}
-
-function csvEscape(value: unknown): string {
-  const s = value === null || value === undefined ? "" : String(value);
-  // Block spreadsheet formula injection
-  const unsafe = /^[=+\-@\t\r]/.test(s);
-  const escaped = s.replace(/"/g, '""');
-  return `"${unsafe ? "'" + escaped : escaped}"`;
 }
 
 // ─── Main Component ────────────────────────────────────────────────────────
@@ -177,44 +173,7 @@ export function App1({
   // ─── CSV Export ──────────────────────────────────────────────────────────
 
   function handleDownloadCSV() {
-    const BOM = "\uFEFF";
-    const headers = [
-      "created_at (IST)",
-      "full_name",
-      "email",
-      "phone",
-      "college",
-      "roll_number",
-      "department",
-      "academic_year",
-      "events",
-      "participation_type",
-      "team_name",
-      "team_members",
-      "notes",
-      "submission_id",
-    ];
-    const rows = filtered.map((r) => [
-      formatIST(r.created_at),
-      r.full_name,
-      r.email,
-      r.phone,
-      r.college,
-      r.roll_number ?? "",
-      r.department ?? "",
-      r.academic_year ?? "",
-      Array.isArray(r.events) ? r.events.join("; ") : "",
-      r.participation_type,
-      r.team_name ?? "",
-      r.team_members ?? "",
-      r.notes ?? "",
-      r.submission_id,
-    ]);
-    const csv =
-      BOM +
-      [headers.map(csvEscape).join(",")]
-        .concat(rows.map((row) => row.map(csvEscape).join(",")))
-        .join("\n");
+    const csv = buildRegistrationsCsv(filtered);
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -608,24 +567,14 @@ export function App1({
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-muted/40 text-left text-xs text-muted-foreground">
-                      <th className="px-4 py-2 font-medium whitespace-nowrap">
-                        Time (IST)
-                      </th>
-                      <th className="px-4 py-2 font-medium">Name</th>
-                      <th className="px-4 py-2 font-medium">Phone</th>
-                      <th className="px-4 py-2 font-medium hidden md:table-cell">
-                        College
-                      </th>
-                      <th className="px-4 py-2 font-medium hidden lg:table-cell">
-                        Dept / Year
-                      </th>
-                      <th className="px-4 py-2 font-medium">Events</th>
-                      <th className="px-4 py-2 font-medium hidden sm:table-cell">
-                        Type
-                      </th>
-                      <th className="px-4 py-2 font-medium hidden xl:table-cell">
-                        Team
-                      </th>
+                      {REGISTRATION_COLUMN_HEADERS.map((col) => (
+                        <th
+                          key={col}
+                          className="px-4 py-2 font-medium whitespace-nowrap"
+                        >
+                          {col}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
@@ -639,73 +588,56 @@ export function App1({
                         </td>
                       </tr>
                     )}
-                    {pageRows.map((row) => (
-                      <tr
-                        key={row.id}
-                        className="border-b cursor-pointer hover:bg-muted/30 transition-colors"
-                        onClick={() => setSelectedRow(row)}
-                      >
-                        <td className="px-4 py-2 text-xs text-muted-foreground whitespace-nowrap">
-                          {formatIST(row.created_at)}
-                        </td>
-                        <td className="px-4 py-2 font-medium max-w-[140px] truncate">
-                          {row.full_name}
-                        </td>
-                        <td className="px-4 py-2">
-                          <a
-                            href={`tel:${row.phone}`}
-                            className="text-primary hover:underline text-xs whitespace-nowrap"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {row.phone}
-                          </a>
-                        </td>
-                        <td className="px-4 py-2 hidden md:table-cell text-xs max-w-[180px] truncate">
-                          {row.college}
-                        </td>
-                        <td className="px-4 py-2 hidden lg:table-cell text-xs text-muted-foreground whitespace-nowrap">
-                          {[row.department, row.academic_year]
-                            .filter(Boolean)
-                            .join(" · ") || "—"}
-                        </td>
-                        <td className="px-4 py-2">
-                          <div className="flex flex-wrap gap-1 max-w-[200px]">
-                            {(Array.isArray(row.events) ? row.events : []).map(
-                              (ev) => (
-                                <Badge
-                                  key={ev}
-                                  variant={
-                                    getEventGroup(ev) === "Legacy"
-                                      ? "outline"
-                                      : getEventGroup(ev) === "IGNITION"
-                                        ? "secondary"
-                                        : "default"
-                                  }
-                                  className="text-[10px] px-1.5 py-0"
-                                >
-                                  {ev}
-                                </Badge>
-                              ),
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-4 py-2 hidden sm:table-cell">
-                          <Badge
-                            variant={
-                              row.participation_type === "team"
-                                ? "outline"
-                                : "secondary"
-                            }
-                            className="text-[10px]"
-                          >
-                            {row.participation_type}
-                          </Badge>
-                        </td>
-                        <td className="px-4 py-2 hidden xl:table-cell text-xs text-muted-foreground max-w-[120px] truncate">
-                          {row.team_name ?? "—"}
-                        </td>
-                      </tr>
-                    ))}
+                    {pageRows.map((row) => {
+                      const isTeam = row.participation_type === "team";
+                      const teamMembersText = formatTeamMembers(
+                        row.team_members,
+                        row.participation_type,
+                      );
+                      return (
+                        <tr
+                          key={row.id}
+                          className="border-b cursor-pointer hover:bg-muted/30 transition-colors align-top"
+                          onClick={() => setSelectedRow(row)}
+                        >
+                          <td className="px-4 py-2 text-xs text-muted-foreground whitespace-nowrap">
+                            {row.roll_number ?? ""}
+                          </td>
+                          <td className="px-4 py-2 font-medium whitespace-normal break-words min-w-[140px]">
+                            {row.full_name}
+                          </td>
+                          <td className="px-4 py-2 text-xs text-muted-foreground whitespace-nowrap">
+                            {row.academic_year ?? ""}
+                          </td>
+                          <td className="px-4 py-2 text-xs text-muted-foreground whitespace-normal break-words min-w-[110px]">
+                            {row.department ?? ""}
+                          </td>
+                          <td className="px-4 py-2">
+                            <a
+                              href={`tel:${row.phone}`}
+                              className="text-primary hover:underline text-xs whitespace-nowrap"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {row.phone}
+                            </a>
+                          </td>
+                          <td className="px-4 py-2 whitespace-nowrap">
+                            <Badge
+                              variant={isTeam ? "outline" : "secondary"}
+                              className="text-[10px]"
+                            >
+                              {formatEntryType(row.participation_type)}
+                            </Badge>
+                          </td>
+                          <td className="px-4 py-2 text-xs text-muted-foreground whitespace-normal break-words min-w-[120px]">
+                            {isTeam ? (row.team_name ?? "") : ""}
+                          </td>
+                          <td className="px-4 py-2 text-xs text-muted-foreground whitespace-normal break-words min-w-[200px]">
+                            {teamMembersText}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

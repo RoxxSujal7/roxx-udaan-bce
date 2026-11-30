@@ -212,3 +212,92 @@ export function buildStats(rows: Registration[]): DashboardStats {
       rows.length > 0 ? Math.round((teamCount / rows.length) * 100) : 0,
   };
 }
+
+// ─── Registrations Table & CSV Helpers ─────────────────────────────────────
+
+export const REGISTRATION_COLUMN_HEADERS = [
+  "Registration No.",
+  "Name",
+  "Year",
+  "Branch",
+  "Phone No.",
+  "Entry Type",
+  "Team Name",
+  "Team Members",
+] as const;
+
+export function formatEntryType(
+  participationType: Registration["participation_type"] | string | null | undefined,
+): string {
+  return participationType === "team" ? "Team" : "Individual";
+}
+
+export function formatTeamMembers(
+  raw: unknown,
+  participationType: Registration["participation_type"] | string | null | undefined,
+): string {
+  if (participationType !== "team" || raw === null || raw === undefined) {
+    return "";
+  }
+  if (Array.isArray(raw)) {
+    return raw
+      .map((item) => (item === null || item === undefined ? "" : String(item).trim()))
+      .filter(Boolean)
+      .join(", ");
+  }
+  const text = String(raw).trim();
+  if (!text) return "";
+  if (text.startsWith("[")) {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .map((item) => (item === null || item === undefined ? "" : String(item).trim()))
+          .filter(Boolean)
+          .join(", ");
+      }
+    } catch {
+      // Fall through to plain-text line-break normalization
+    }
+  }
+  return text
+    .split(/\r?\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(", ");
+}
+
+function csvQuote(raw: string): string {
+  return `"${raw.replace(/"/g, '""')}"`;
+}
+
+export function csvEscape(value: unknown): string {
+  const s = value === null || value === undefined ? "" : String(value);
+  const unsafe = /^[=+\-@\t\r]/.test(s);
+  return csvQuote(unsafe ? "'" + s : s);
+}
+
+export function csvPhoneCell(phone: string | null | undefined): string {
+  const s = phone === null || phone === undefined ? "" : String(phone).trim();
+  if (!s) return '""';
+  return csvQuote(`="${s.replace(/"/g, "")}"`);
+}
+
+export function buildRegistrationsCsv(rows: Registration[]): string {
+  const BOM = "\uFEFF";
+  const headerLine = REGISTRATION_COLUMN_HEADERS.map(csvEscape).join(",");
+  const dataLines = rows.map((r) => {
+    const isTeam = r.participation_type === "team";
+    return [
+      csvEscape(r.roll_number ?? ""),
+      csvEscape(r.full_name ?? ""),
+      csvEscape(r.academic_year ?? ""),
+      csvEscape(r.department ?? ""),
+      csvPhoneCell(r.phone),
+      csvEscape(formatEntryType(r.participation_type)),
+      csvEscape(isTeam ? (r.team_name ?? "") : ""),
+      csvEscape(formatTeamMembers(r.team_members, r.participation_type)),
+    ].join(",");
+  });
+  return BOM + [headerLine, ...dataLines].join("\n");
+}
